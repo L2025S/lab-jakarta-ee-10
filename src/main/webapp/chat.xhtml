@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html">
+<f:view>
+    <h:head></h:head>
+    <h:body>
+        <h:outputText value="Welcome #{sessionBean.loggedInUser.username}!" />
+
+        <script>
+            var socket = new WebSocket("ws://localhost:8080/websocket-server/chat");
+
+            socket.onopen = function(){
+                console.log("Connected to WebSocket server.");
+            }
+
+            socket.onmessage=function(event) {
+                console.log("Message from server: " + event.data);
+            };
+        </script>
+
+        <h:form>
+            <h:commandButton value="Log out" action="#{sessionBean.logout}" />
+        </h:form>
+
+
+    </h:body>
+</f:view>
+</html>
